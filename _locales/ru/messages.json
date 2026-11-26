@@ -1,7 +1,7 @@
 {
   "extName": { "message": "Anti-Phishing-Door" },
   "extDesc": { "message": "Антифишинговый щит на основе белого списка Zero Trust." },
-  "alertMsg": { "message": "НЕТ В БЕЛОМ СПИСКЕ! ПРОДОЛЖИТЬ?" },
+  "alertMsg": { "message": "Нет в белом списке! Продолжить?" },
   "urlBox": { "message": "Вы пытаетесь посетить:" },
   "rulesTitle": { "message": "Проверка безопасности (3 золотых правила):" },
   "rule1": { "message": "Есть ли опечатки в домене? (например, g00gle.com)" },
@@ -46,5 +46,15 @@
   "optExportTxt": { "message": "Экспорт в TXT" },
   "optImport": { "message": "Импорт" },
   "optImportSuccess": { "message": "Домены успешно импортированы" },
-  "optImportError": { "message": "Не удалось прочитать файл" }
+  "optImportError": { "message": "Не удалось прочитать файл" },
+  "checkPatternTitle": { "message": "Признак имитации" },
+  "checkPatternPass": { "message": "Признаков имитации не найдено" },
+  "patternTldSwap": { "message": "То же имя, что у {domain}, но другое окончание" },
+  "patternBrandWord": { "message": "Использует имя {domain} с дополнительными словами" },
+  "patternBrandSubdomain": { "message": "Ставит {domain} перед другим сайтом" },
+  "patternRandomName": { "message": "Имя выглядит случайно сгенерированным" },
+  "patternKeywords": { "message": "В имени подряд несколько слов о безопасности" },
+  "optInvalidDomain": { "message": "Недействительный домен" },
+  "optBroadDomainConfirm": { "message": "Добавление \"{domain}\" в белый список означает доверие к КАЖДОМУ его поддомену (возможно, к тысячам несвязанных сайтов). Всё равно добавить?" },
+  "optImportSkipped": { "message": "пропущено (недействительно)" }
 }

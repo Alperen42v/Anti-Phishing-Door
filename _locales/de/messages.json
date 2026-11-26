@@ -1,7 +1,7 @@
 {
   "extName": { "message": "Anti-Phishing-Door" },
   "extDesc": { "message": "Zero Trust Whitelist-basierter Anti-Phishing-Schutz." },
-  "alertMsg": { "message": "NICHT IN DER WHITELIST! FORTFAHREN?" },
+  "alertMsg": { "message": "Nicht in der Whitelist! Fortfahren?" },
   "urlBox": { "message": "Sie versuchen folgende Seite zu besuchen:" },
   "rulesTitle": { "message": "Sicherheitsprüfung (3 goldene Regeln):" },
   "rule1": { "message": "Tippfehler in der Domain? (z. B. g00gle.com)" },
@@ -46,5 +46,15 @@
   "optExportTxt": { "message": "Als TXT exportieren" },
   "optImport": { "message": "Importieren" },
   "optImportSuccess": { "message": "Domains erfolgreich importiert" },
-  "optImportError": { "message": "Datei konnte nicht gelesen werden" }
+  "optImportError": { "message": "Datei konnte nicht gelesen werden" },
+  "checkPatternTitle": { "message": "Nachahmungsmuster" },
+  "checkPatternPass": { "message": "Kein Nachahmungsmuster gefunden" },
+  "patternTldSwap": { "message": "Gleicher Name wie {domain}, aber mit anderer Endung" },
+  "patternBrandWord": { "message": "Verwendet den Namen von {domain} mit zusätzlichen Wörtern" },
+  "patternBrandSubdomain": { "message": "Setzt {domain} vor eine andere Website" },
+  "patternRandomName": { "message": "Der Name wirkt zufällig generiert" },
+  "patternKeywords": { "message": "Mehrere Sicherheitswörter im Namen aneinandergereiht" },
+  "optInvalidDomain": { "message": "Keine gültige Domain" },
+  "optBroadDomainConfirm": { "message": "Wenn Sie \"{domain}\" auf die Whitelist setzen, wird auch JEDE Subdomain darunter als vertrauenswürdig eingestuft (möglicherweise Tausende nicht zusammenhängender Seiten). Trotzdem hinzufügen?" },
+  "optImportSkipped": { "message": "übersprungen (ungültig)" }
 }

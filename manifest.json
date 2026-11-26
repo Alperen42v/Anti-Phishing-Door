@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "__MSG_extName__ (Beta)",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "__MSG_extDesc__",
   "default_locale": "en",
   "permissions": [
@@ -13,7 +13,7 @@
     "<all_urls>"
   ],
   "background": {
-    "scripts": ["background.js"]
+    "scripts": ["domain-utils.js", "idn.js", "risk.js", "background.js"]
   },
   "options_ui": {
     "page": "options.html",
@@ -34,10 +34,13 @@
   "browser_specific_settings": {
     "gecko": {
       "id": "anti-phishing-door@alperen42v.github.io",
+      "strict_min_version": "115.0",
       "data_collection_permissions": {
         "required": ["none"]
       }
     },
-    "gecko_android": {}
+    "gecko_android": {
+      "strict_min_version": "115.0"
+    }
   }
 }

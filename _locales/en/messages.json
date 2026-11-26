@@ -1,7 +1,7 @@
 {
   "extName": { "message": "Anti-Phishing-Door" },
   "extDesc": { "message": "Zero Trust Whitelist based anti-phishing shield." },
-  "alertMsg": { "message": "NOT IN WHITELIST! PROCEED?" },
+  "alertMsg": { "message": "Not in whitelist! Proceed?" },
   "urlBox": { "message": "You are trying to visit:" },
   "rulesTitle": { "message": "Security Check (3 Golden Rules):" },
   "rule1": { "message": "Any typos in the domain? (e.g., g00gle.com)" },
@@ -46,5 +46,15 @@
   "optExportTxt": { "message": "Export TXT" },
   "optImport": { "message": "Import" },
   "optImportSuccess": { "message": "Domains imported successfully" },
-  "optImportError": { "message": "Could not read file" }
+  "optImportError": { "message": "Could not read file" },
+  "checkPatternTitle": { "message": "Impersonation pattern" },
+  "checkPatternPass": { "message": "No impersonation pattern found" },
+  "patternTldSwap": { "message": "Same name as {domain}, but a different ending" },
+  "patternBrandWord": { "message": "Uses the name of {domain} with extra words added" },
+  "patternBrandSubdomain": { "message": "Puts {domain} in front of a different website" },
+  "patternRandomName": { "message": "The name looks randomly generated" },
+  "patternKeywords": { "message": "Several security words stacked in the name" },
+  "optInvalidDomain": { "message": "Not a valid domain" },
+  "optBroadDomainConfirm": { "message": "Whitelisting \"{domain}\" also trusts EVERY subdomain under it (possibly thousands of unrelated sites). Add anyway?" },
+  "optImportSkipped": { "message": "skipped (invalid)" }
 }

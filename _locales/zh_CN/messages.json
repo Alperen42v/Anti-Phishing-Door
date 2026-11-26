@@ -46,5 +46,15 @@
   "optExportTxt": { "message": "导出为 TXT" },
   "optImport": { "message": "导入" },
   "optImportSuccess": { "message": "域名导入成功" },
-  "optImportError": { "message": "无法读取文件" }
+  "optImportError": { "message": "无法读取文件" },
+  "checkPatternTitle": { "message": "冒充模式" },
+  "checkPatternPass": { "message": "未发现冒充模式" },
+  "patternTldSwap": { "message": "与 {domain} 名称相同，但后缀不同" },
+  "patternBrandWord": { "message": "使用了 {domain} 的名称并添加了额外词语" },
+  "patternBrandSubdomain": { "message": "将 {domain} 放在另一个网站之前" },
+  "patternRandomName": { "message": "名称看起来是随机生成的" },
+  "patternKeywords": { "message": "名称中堆叠了多个安全相关词语" },
+  "optInvalidDomain": { "message": "不是有效的域名" },
+  "optBroadDomainConfirm": { "message": "将“{domain}”加入白名单也会信任其下的每一个子域名（可能涉及数千个无关网站）。仍要添加吗？" },
+  "optImportSkipped": { "message": "已跳过（无效）" }
 }

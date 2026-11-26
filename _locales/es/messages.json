@@ -1,7 +1,7 @@
 {
   "extName": { "message": "Anti-Phishing-Door" },
   "extDesc": { "message": "Escudo anti-phishing basado en lista blanca Zero Trust." },
-  "alertMsg": { "message": "¡NO ESTÁ EN LA LISTA BLANCA! ¿PROCEDER?" },
+  "alertMsg": { "message": "¡No está en la lista blanca! ¿Proceder?" },
   "urlBox": { "message": "Estás intentando visitar:" },
   "rulesTitle": { "message": "Control de seguridad (3 reglas de oro):" },
   "rule1": { "message": "¿Hay errores de ortografía en el dominio? (por ejemplo, g00gle.com)" },
@@ -46,5 +46,15 @@
   "optExportTxt": { "message": "Exportar TXT" },
   "optImport": { "message": "Importar" },
   "optImportSuccess": { "message": "Dominios importados correctamente" },
-  "optImportError": { "message": "No se pudo leer el archivo" }
+  "optImportError": { "message": "No se pudo leer el archivo" },
+  "checkPatternTitle": { "message": "Patrón de suplantación" },
+  "checkPatternPass": { "message": "No se encontró ningún patrón de suplantación" },
+  "patternTldSwap": { "message": "Mismo nombre que {domain}, pero con otra terminación" },
+  "patternBrandWord": { "message": "Usa el nombre de {domain} con palabras añadidas" },
+  "patternBrandSubdomain": { "message": "Coloca {domain} delante de otro sitio web" },
+  "patternRandomName": { "message": "El nombre parece generado al azar" },
+  "patternKeywords": { "message": "Varias palabras de seguridad apiladas en el nombre" },
+  "optInvalidDomain": { "message": "No es un dominio válido" },
+  "optBroadDomainConfirm": { "message": "Añadir \"{domain}\" a la lista blanca también da confianza a CADA subdominio (posiblemente miles de sitios sin relación). ¿Añadir de todos modos?" },
+  "optImportSkipped": { "message": "omitido (no válido)" }
 }

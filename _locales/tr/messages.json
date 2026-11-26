@@ -1,7 +1,7 @@
 {
   "extName": { "message": "Anti-Phishing-Door" },
   "extDesc": { "message": "Sıfır Güven Beyaz Liste tabanlı oltalama karşıtı kalkan." },
-  "alertMsg": { "message": "BEYAZ LİSTEDE DEĞİL! DEVAM EDİLSİN Mİ?" },
+  "alertMsg": { "message": "Beyaz listede değil! Devam edilsin mi?" },
   "urlBox": { "message": "Ziyaret etmeye çalıştığınız adres:" },
   "rulesTitle": { "message": "Güvenlik Kontrolü (3 Altın Kural):" },
   "rule1": { "message": "Alan adında yazım hatası var mı? (örn. g00gle.com)" },
@@ -46,6 +46,15 @@
   "optExportTxt": { "message": "TXT Olarak Dışa Aktar" },
   "optImport": { "message": "İçe Aktar" },
   "optImportSuccess": { "message": "Alan adları başarıyla içe aktarıldı" },
-  "optImportError": { "message": "Dosya okunamadı" }
-
+  "optImportError": { "message": "Dosya okunamadı" },
+  "checkPatternTitle": { "message": "Taklit kalıbı" },
+  "checkPatternPass": { "message": "Taklit kalıbı bulunamadı" },
+  "patternTldSwap": { "message": "{domain} ile aynı isim, ama farklı uzantı" },
+  "patternBrandWord": { "message": "{domain} adını ekstra kelimelerle kullanıyor" },
+  "patternBrandSubdomain": { "message": "{domain} adresini başka bir sitenin önüne koyuyor" },
+  "patternRandomName": { "message": "İsim rastgele üretilmiş gibi görünüyor" },
+  "patternKeywords": { "message": "İsimde art arda birkaç güvenlik kelimesi var" },
+  "optInvalidDomain": { "message": "Geçerli bir alan adı değil" },
+  "optBroadDomainConfirm": { "message": "\"{domain}\" adresini beyaz listeye eklemek, altındaki HER alt alan adına da güvenmek demektir (belki binlerce alakasız site). Yine de eklensin mi?" },
+  "optImportSkipped": { "message": "atlandı (geçersiz)" }
 }

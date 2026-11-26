@@ -5,7 +5,7 @@
   "urlBox": { "message": "アクセスしようとしています：" },
   "rulesTitle": { "message": "セキュリティチェック（3つの黄金律）：" },
   "rule1": { "message": "ドメインにスペルミスはありませんか？（例：g00gle.com）" },
-  "rule2": { "message": "这是您预期的页面吗？" },
+  "rule2": { "message": "これは期待していたページですか？" },
   "rule3": { "message": "有効なSSL（HTTPS）証明書はありますか？" },
   "btnBack": { "message": "安全な場所に戻る" },
   "btnProceed": { "message": "とにかく続行する（リスクを承知の上）" },
@@ -46,5 +46,15 @@
   "optExportTxt": { "message": "TXTでエクスポート" },
   "optImport": { "message": "インポート" },
   "optImportSuccess": { "message": "ドメインのインポートに成功しました" },
-  "optImportError": { "message": "ファイルを読み込めませんでした" }
+  "optImportError": { "message": "ファイルを読み込めませんでした" },
+  "checkPatternTitle": { "message": "なりすましパターン" },
+  "checkPatternPass": { "message": "なりすましのパターンは見つかりませんでした" },
+  "patternTldSwap": { "message": "{domain} と同じ名前ですが、末尾が異なります" },
+  "patternBrandWord": { "message": "{domain} の名前に余分な単語を付け加えています" },
+  "patternBrandSubdomain": { "message": "{domain} を別のサイトの前に置いています" },
+  "patternRandomName": { "message": "名前がランダムに生成されたように見えます" },
+  "patternKeywords": { "message": "名前にセキュリティ関連の単語が複数並んでいます" },
+  "optInvalidDomain": { "message": "有効なドメインではありません" },
+  "optBroadDomainConfirm": { "message": "「{domain}」をホワイトリストに追加すると、その配下のすべてのサブドメイン（無関係な数千のサイトを含む可能性があります）も信頼されます。それでも追加しますか？" },
+  "optImportSkipped": { "message": "スキップ（無効）" }
 }

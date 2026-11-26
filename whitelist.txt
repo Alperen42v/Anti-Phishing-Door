@@ -161,7 +161,6 @@ lloydsbank.com
 natwest.com
 rbs.co.uk
 ubs.com
-bnpparibas
 commerzbank.de
 intesasanpaolo.com
 unicreditgroup.eu
@@ -452,7 +451,6 @@ elementary.io
 zorin.com
 offensive-security.com
 isaca.org
-nvd.nist.gov
 nist.gov
 ieee.org
 acm.org
@@ -593,7 +591,6 @@ privateinternetaccess.com
 airvpn.org
 riseup.net
 securityheaders.com
-observatory.mozilla.org
 ssllabs.com
 crt.sh
 dnschecker.org
@@ -601,10 +598,8 @@ mxtoolbox.com
 ipinfo.io
 bgp.he.net
 abuse.ch
-threatfox.abuse.ch
 any.run
 hybrid-analysis.com
-app.any.run
 cyberchef.io
 gchq.github.io
 vultr.com
@@ -704,9 +699,6 @@ harvard.edu
 ox.ac.uk
 cam.ac.uk
 arxiv.org
-scholar.google.com
-pubmed.ncbi.nlm.nih.gov
-ncbi.nlm.nih.gov
 researchgate.net
 academia.edu
 jstor.org
@@ -746,12 +738,10 @@ excalidraw.com
 draw.io
 diagrams.net
 lcsc.com
-aliexpress.com
 jlcpcb.com
 pcbway.com
 hackaday.io
 eevblog.com
-electronics.stackexchange.com
 allaboutcircuits.com
 circuitlab.com
 falstad.com
@@ -764,7 +754,6 @@ makerworld.com
 prusa3d.com
 ultimaker.com
 kicad.org
-gog.com
 itch.io
 greenmangaming.com
 fanatical.com
@@ -785,7 +774,6 @@ medscape.com
 drugs.com
 nih.gov
 cdc.gov
-ecdc.europa.eu
 nasa.gov
 esa.int
 spacex.com
@@ -795,7 +783,6 @@ newscientist.com
 scientificamerican.com
 ente.com
 tuta.com
-tutanota.com
 tuta.io
 getfirefox.net
 freebsd.org

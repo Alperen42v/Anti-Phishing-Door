@@ -15,6 +15,9 @@ const exportTxtBtn = document.getElementById('export-txt-btn');
 const importBtn = document.getElementById('import-btn');
 const importFileInput = document.getElementById('import-file-input');
 const ioStatus = document.getElementById('io-status');
+const addStatus = document.getElementById('add-status');
+
+const t = (key, fallback) => browser.i18n.getMessage(key) || fallback;
 
 let settings = { ...DEFAULT_SETTINGS };
 
@@ -106,37 +109,44 @@ customDurationInput.addEventListener('input', () => {
   }
 });
 
-function loadCustomDomains() {
-  browser.storage.local.get({ customWhitelist: [] }).then((result) => {
-    customList.replaceChildren();
+async function loadCustomDomains() {
+  const result = await browser.storage.local.get({ customWhitelist: [] });
+  const stored = result.customWhitelist || [];
 
-    if (result.customWhitelist.length === 0) {
-      const empty = document.createElement('li');
-      empty.className = 'empty-hint';
-      empty.style.background = 'transparent';
-      empty.style.border = 'none';
-      empty.style.justifyContent = 'center';
-      empty.textContent = browser.i18n.getMessage('optNoDomains');
-      customList.appendChild(empty);
-      return;
-    }
+  // Clean up entries saved by older versions (URLs, "www.", duplicates).
+  const cleaned = Array.from(new Set(stored.map(normalizeDomain).filter(Boolean)));
+  if (cleaned.length !== stored.length || cleaned.some((d, i) => d !== stored[i])) {
+    await browser.storage.local.set({ customWhitelist: cleaned });
+  }
 
-    result.customWhitelist.forEach((domain) => {
-      const li = document.createElement('li');
-      const label = document.createElement('span');
-      label.textContent = domain;
-      li.appendChild(label);
+  customList.replaceChildren();
 
-      const delBtn = document.createElement('button');
-      delBtn.textContent = browser.i18n.getMessage('optDelete');
-      delBtn.className = 'delete-btn';
-      delBtn.addEventListener('click', () => {
-        removeDomain(domain);
-      });
-      li.appendChild(delBtn);
+  if (cleaned.length === 0) {
+    const empty = document.createElement('li');
+    empty.className = 'empty-hint';
+    empty.style.background = 'transparent';
+    empty.style.border = 'none';
+    empty.style.justifyContent = 'center';
+    empty.textContent = browser.i18n.getMessage('optNoDomains');
+    customList.appendChild(empty);
+    return;
+  }
 
-      customList.appendChild(li);
+  cleaned.forEach((domain) => {
+    const li = document.createElement('li');
+    const label = document.createElement('span');
+    label.textContent = domain;
+    li.appendChild(label);
+
+    const delBtn = document.createElement('button');
+    delBtn.textContent = browser.i18n.getMessage('optDelete');
+    delBtn.className = 'delete-btn';
+    delBtn.addEventListener('click', () => {
+      removeDomain(domain);
     });
+    li.appendChild(delBtn);
+
+    customList.appendChild(li);
   });
 }
 
@@ -147,20 +157,32 @@ function removeDomain(domain) {
   });
 }
 
-addBtn.addEventListener('click', () => {
-  const domain = domainInput.value.trim().toLowerCase();
-  if (domain) {
-    browser.storage.local.get({ customWhitelist: [] }).then((result) => {
-      let list = result.customWhitelist;
-      if (!list.includes(domain)) {
-        list.push(domain);
-        browser.storage.local.set({ customWhitelist: list }).then(() => {
-          domainInput.value = '';
-          loadCustomDomains();
-        });
-      }
-    });
+addBtn.addEventListener('click', async () => {
+  const raw = domainInput.value.trim();
+  if (!raw) return;
+
+  const domain = normalizeDomain(raw);
+  if (!domain) {
+    showStatus(addStatus, t('optInvalidDomain', 'Not a valid domain'), true);
+    return;
   }
+
+  if (isBroadTrustDomain(domain)) {
+    const question = t(
+      'optBroadDomainConfirm',
+      'Whitelisting "{domain}" also trusts EVERY subdomain under it (possibly thousands of unrelated sites). Add anyway?'
+    ).replace('{domain}', domain);
+    if (!window.confirm(question)) return;
+  }
+
+  const result = await browser.storage.local.get({ customWhitelist: [] });
+  const list = result.customWhitelist || [];
+  if (!list.includes(domain)) {
+    list.push(domain);
+    await browser.storage.local.set({ customWhitelist: list });
+  }
+  domainInput.value = '';
+  loadCustomDomains();
 });
 
 domainInput.addEventListener('keydown', (e) => {
@@ -169,13 +191,20 @@ domainInput.addEventListener('keydown', (e) => {
   }
 });
 
+const statusTimers = new Map();
+
+function showStatus(el, message, isError) {
+  el.textContent = message;
+  el.className = 'io-status ' + (isError ? 'error' : 'success');
+  clearTimeout(statusTimers.get(el));
+  statusTimers.set(el, setTimeout(() => {
+    el.textContent = '';
+    el.className = 'io-status';
+  }, 4000));
+}
+
 function showIoStatus(message, isError) {
-  ioStatus.textContent = message;
-  ioStatus.className = 'io-status ' + (isError ? 'error' : 'success');
-  setTimeout(() => {
-    ioStatus.textContent = '';
-    ioStatus.className = 'io-status';
-  }, 4000);
+  showStatus(ioStatus, message, isError);
 }
 
 function downloadFile(filename, content, mimeType) {
@@ -226,15 +255,19 @@ importFileInput.addEventListener('change', () => {
   const reader = new FileReader();
   reader.onload = () => {
     try {
-      const imported = parseImportedContent(file.name, reader.result)
-        .map((d) => String(d).trim().toLowerCase())
-        .filter((d) => d.length > 0);
+      const rawEntries = parseImportedContent(file.name, reader.result)
+        .map((d) => String(d).trim())
+        .filter((d) => d.length > 0 && !d.startsWith('#'));
+      const imported = rawEntries.map(normalizeDomain).filter(Boolean);
+      const skipped = rawEntries.length - imported.length;
 
       browser.storage.local.get({ customWhitelist: [] }).then((result) => {
         const merged = Array.from(new Set([...result.customWhitelist, ...imported]));
         browser.storage.local.set({ customWhitelist: merged }).then(() => {
           loadCustomDomains();
-          showIoStatus(browser.i18n.getMessage('optImportSuccess') || ('Imported ' + imported.length + ' domains'), false);
+          let msg = (browser.i18n.getMessage('optImportSuccess') || 'Imported') + ' (' + imported.length + ')';
+          if (skipped > 0) msg += ' – ' + skipped + ' ' + t('optImportSkipped', 'skipped (invalid)');
+          showIoStatus(msg, false);
         });
       });
     } catch (error) {

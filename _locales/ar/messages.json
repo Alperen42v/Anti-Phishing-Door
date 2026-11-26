@@ -46,5 +46,15 @@
   "optExportTxt": { "message": "تصدير TXT" },
   "optImport": { "message": "استيراد" },
   "optImportSuccess": { "message": "تم استيراد النطاقات بنجاح" },
-  "optImportError": { "message": "تعذرت قراءة الملف" }
+  "optImportError": { "message": "تعذرت قراءة الملف" },
+  "checkPatternTitle": { "message": "نمط انتحال" },
+  "checkPatternPass": { "message": "لم يتم العثور على نمط انتحال" },
+  "patternTldSwap": { "message": "نفس اسم {domain} لكن بامتداد مختلف" },
+  "patternBrandWord": { "message": "يستخدم اسم {domain} مع كلمات إضافية" },
+  "patternBrandSubdomain": { "message": "يضع {domain} أمام موقع مختلف" },
+  "patternRandomName": { "message": "يبدو أن الاسم مُولَّد عشوائيًا" },
+  "patternKeywords": { "message": "عدة كلمات أمنية متراكمة في الاسم" },
+  "optInvalidDomain": { "message": "ليس نطاقًا صالحًا" },
+  "optBroadDomainConfirm": { "message": "إضافة \"{domain}\" إلى القائمة البيضاء تعني الوثوق بكل نطاق فرعي تحته أيضًا (ربما آلاف المواقع غير المترابطة). هل تريد الإضافة على أي حال؟" },
+  "optImportSkipped": { "message": "تم التخطي (غير صالح)" }
 }
