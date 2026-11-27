@@ -6,149 +6,140 @@
   <title>Anti-Phishing-Door | Settings</title>
   <script src="locale-dir.js"></script>
   <style>
+    /* ---- Tokens: light (white + dark gray) ---- */
     :root {
-      --bg: #eff1f5;
-      --surface: #e6e9ef;
-      --surface-2: #dce0e8;
-      --border: #ccd0da;
-      --text: #4c4f69;
-      --text-muted: #6c6f85;
-      --accent: #1e66f5;
-      --accent-text: #eff1f5;
-      --warn: #fe640b;
-      --danger: #d20f39;
-      --danger-text: #eff1f5;
+      color-scheme: light dark;
+      --bg: #ffffff;
+      --surface: #f5f5f5;
+      --hover: #ededed;
+      --border: #e5e5e5;
+      --text: #171717;
+      --muted: #737373;
+      --accent: #171717;
+      --accent-text: #fafafa;
+      --danger: #dc2626;
+      --ok: #15803d;
     }
 
+    /* ---- Tokens: dark (dark gray + white) ---- */
     @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #1e1e2e;
-        --surface: #313244;
-        --surface-2: #45475a;
-        --border: #45475a;
-        --text: #cdd6f4;
-        --text-muted: #a6adc8;
-        --accent: #89b4fa;
-        --accent-text: #11111b;
-        --warn: #f9e2af;
-        --danger: #f38ba8;
-        --danger-text: #11111b;
+      :root:not([data-theme="light"]) {
+        --bg: #111111;
+        --surface: #1a1a1a;
+        --hover: #242424;
+        --border: #2a2a2a;
+        --text: #ededed;
+        --muted: #a3a3a3;
+        --accent: #ededed;
+        --accent-text: #111111;
+        --danger: #f87171;
+        --ok: #4ade80;
       }
     }
 
-    html[data-theme="light"] {
-      --bg: #eff1f5;
-      --surface: #e6e9ef;
-      --surface-2: #dce0e8;
-      --border: #ccd0da;
-      --text: #4c4f69;
-      --text-muted: #6c6f85;
-      --accent: #1e66f5;
-      --accent-text: #eff1f5;
-      --warn: #fe640b;
-      --danger: #d20f39;
-      --danger-text: #eff1f5;
-    }
-
+    html[data-theme="light"] { color-scheme: light; }
     html[data-theme="dark"] {
-      --bg: #1e1e2e;
-      --surface: #313244;
-      --surface-2: #45475a;
-      --border: #45475a;
-      --text: #cdd6f4;
-      --text-muted: #a6adc8;
-      --accent: #89b4fa;
-      --accent-text: #11111b;
-      --warn: #f9e2af;
-      --danger: #f38ba8;
-      --danger-text: #11111b;
+      color-scheme: dark;
+      --bg: #111111;
+      --surface: #1a1a1a;
+      --hover: #242424;
+      --border: #2a2a2a;
+      --text: #ededed;
+      --muted: #a3a3a3;
+      --accent: #ededed;
+      --accent-text: #111111;
+      --danger: #f87171;
+      --ok: #4ade80;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
-      background-color: var(--bg);
-      color: var(--text);
-      font-family: "SF Mono", "Cascadia Code", Consolas, monospace;
       margin: 0;
-      padding: 32px 16px 60px;
+      padding: 3.5rem 1.25rem 4rem;
       display: flex;
       justify-content: center;
+      background: var(--bg);
+      color: var(--text);
+      font: 15px/1.5 system-ui, -apple-system, "Segoe UI", "Noto Sans", "DejaVu Sans", sans-serif;
+      -webkit-font-smoothing: antialiased;
     }
 
-    .page {
-      width: 100%;
-      max-width: 480px;
-    }
+    .page { width: 100%; max-width: 34rem; }
 
-    header {
-      text-align: center;
-      margin-bottom: 28px;
-    }
+    /* ---- Header ---- */
+    header { margin-bottom: 2rem; }
 
     header h1 {
-      font-size: 20px;
-      letter-spacing: 0.5px;
-      margin: 0 0 4px;
-    }
-
-    header p {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
       margin: 0;
-      color: var(--text-muted);
-      font-size: 13px;
+      font-size: 1.35rem;
+      font-weight: 650;
+      letter-spacing: -0.01em;
     }
 
-    .card {
-      background: var(--surface);
+    header h1 svg {
+      width: 1.25rem;
+      height: 1.25rem;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    header .version {
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--muted);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 18px 20px;
-      margin-bottom: 16px;
+      border-radius: 999px;
+      padding: 0.05rem 0.5rem;
+    }
+
+    header .version:empty { display: none; }
+
+    header .subtitle { margin: 0.35rem 0 0; color: var(--muted); }
+
+    /* ---- Sections ---- */
+    .card {
+      padding: 1.5rem 0;
+      border-top: 1px solid var(--border);
     }
 
     .card h2 {
-      font-size: 14px;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      margin: 0 0 4px;
-      color: var(--text-muted);
+      margin: 0 0 0.2rem;
+      font-size: 0.95rem;
       font-weight: 600;
     }
 
     .card .hint {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin: 0 0 14px;
-      line-height: 1.5;
+      margin: 0 0 1rem;
+      font-size: 0.85rem;
+      color: var(--muted);
     }
 
-    .segmented {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
+    /* ---- Segmented choices ---- */
+    .segmented { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 
     .segmented button {
       flex: 1 1 auto;
-      background: var(--surface-2);
+      min-height: 2.5rem;
+      padding: 0.5rem 0.9rem;
+      font: inherit;
+      font-size: 0.875rem;
+      font-weight: 500;
       color: var(--text);
+      background: transparent;
       border: 1px solid var(--border);
-      padding: 9px 12px;
-      min-height: 40px;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
+      border-radius: 8px;
       cursor: pointer;
-      border-radius: 6px;
-      transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
-      white-space: nowrap;
+      transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
     }
 
-    .segmented button:hover {
-      border-color: var(--accent);
-    }
+    .segmented button:hover { background: var(--hover); }
 
     .segmented button.active {
       background: var(--accent);
@@ -156,175 +147,133 @@
       border-color: var(--accent);
     }
 
-    .segmented button:focus-visible,
-    input:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
-    }
-
     .custom-duration {
       display: none;
       align-items: center;
-      gap: 8px;
-      margin-top: 12px;
+      gap: 0.6rem;
+      margin-top: 0.75rem;
     }
+    .custom-duration.visible { display: flex; }
+    .custom-duration input { width: 6rem; }
+    .custom-duration span { color: var(--muted); font-size: 0.875rem; }
 
-    .custom-duration.visible {
-      display: flex;
-    }
-
-    .custom-duration input {
-      width: 90px;
-    }
-
-    .custom-duration span {
-      color: var(--text-muted);
-      font-size: 13px;
-    }
-
-    .add-row {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .add-row input {
-      flex: 1;
-    }
-
+    /* ---- Inputs ---- */
     input[type="text"],
     input[type="number"] {
-      background: var(--bg);
+      min-height: 2.5rem;
+      padding: 0.5rem 0.75rem;
+      font: inherit;
+      font-size: 0.875rem;
       color: var(--text);
+      background: var(--surface);
       border: 1px solid var(--border);
-      padding: 9px 10px;
-      min-height: 40px;
-      border-radius: 6px;
-      font-family: inherit;
-      font-size: 13px;
+      border-radius: 8px;
     }
+
+    input::placeholder { color: var(--muted); }
+
+    input:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--text);
+      outline-offset: 2px;
+    }
+
+    /* ---- Whitelist ---- */
+    .add-row { display: flex; gap: 0.5rem; margin-bottom: 1rem; }
+    .add-row input { flex: 1; min-width: 0; }
 
     .add-row button {
-      background: var(--accent);
+      min-height: 2.5rem;
+      padding: 0.5rem 1.1rem;
+      font: inherit;
+      font-size: 0.875rem;
+      font-weight: 600;
       color: var(--accent-text);
-      border: none;
-      padding: 9px 16px;
-      min-height: 40px;
-      font-weight: 700;
-      font-family: inherit;
-      font-size: 13px;
+      background: var(--accent);
+      border: 0;
+      border-radius: 8px;
       cursor: pointer;
-      border-radius: 6px;
       transition: opacity 0.12s ease;
     }
+    .add-row button:hover { opacity: 0.85; }
 
-    .add-row button:hover {
-      opacity: 0.85;
-    }
-
-    ul {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
+    ul { list-style: none; margin: 0; padding: 0; }
 
     li {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      padding: 9px 12px;
-      border-radius: 6px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 13px;
+      gap: 0.75rem;
+      padding: 0.6rem 0;
+      border-bottom: 1px solid var(--border);
+      font-family: ui-monospace, "SF Mono", "Cascadia Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace;
+      font-size: 0.85rem;
       word-break: break-all;
     }
+    li:first-child { border-top: 1px solid var(--border); }
 
     .empty-hint {
-      color: var(--text-muted);
-      font-size: 12px;
-      text-align: center;
-      padding: 8px 0;
+      justify-content: center;
+      font-family: inherit;
+      color: var(--muted);
+      font-size: 0.85rem;
     }
 
     .delete-btn {
-      background: var(--danger);
-      color: var(--danger-text);
-      border: none;
-      padding: 7px 12px;
-      min-height: 32px;
-      cursor: pointer;
-      border-radius: 5px;
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 700;
-      margin-inline-start: 10px;
       flex-shrink: 0;
-      transition: opacity 0.12s ease;
+      padding: 0.3rem 0.7rem;
+      font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans", "DejaVu Sans", sans-serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--danger);
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.12s ease, border-color 0.12s ease;
     }
+    .delete-btn:hover { background: var(--hover); border-color: var(--danger); }
 
-    .delete-btn:hover {
-      opacity: 0.8;
-    }
-
-    .io-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    /* ---- Import / export ---- */
+    .io-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 
     .io-row button {
-      flex: 1 1 120px;
-      background: var(--surface-2);
+      flex: 1 1 7rem;
+      min-height: 2.5rem;
+      padding: 0.5rem 0.9rem;
+      font: inherit;
+      font-size: 0.875rem;
+      font-weight: 500;
       color: var(--text);
+      background: transparent;
       border: 1px solid var(--border);
-      padding: 11px 12px;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
+      border-radius: 8px;
       cursor: pointer;
-      border-radius: 6px;
-      min-height: 40px;
-      transition: opacity 0.12s ease, border-color 0.12s ease;
+      transition: background-color 0.12s ease;
     }
+    .io-row button:hover { background: var(--hover); }
 
-    .io-row button:hover {
-      border-color: var(--accent);
-      opacity: 0.9;
-    }
+    .io-status { min-height: 1.25rem; margin: 0.75rem 0 0; font-size: 0.85rem; }
+    .io-status.success { color: var(--ok); }
+    .io-status.error { color: var(--danger); }
 
-    .io-status {
-      font-size: 12px;
-      margin-top: 10px;
-      min-height: 16px;
-    }
+    #add-status:empty { display: none; }
+    #add-status { margin: -0.4rem 0 0.9rem; }
 
-    .io-status.success {
-      color: var(--accent);
-    }
-
-    .io-status.error {
-      color: var(--danger);
-    }
-
-    #add-status:empty {
-      display: none;
-    }
-
-    #add-status {
-      margin: -6px 0 12px;
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
     }
   </style>
 </head>
 <body>
   <div class="page">
     <header>
-      <h1>🛡️ <span data-i18n="extName">Anti-Phishing-Door</span></h1>
-      <p id="ext-version" style="margin: 2px 0 0; color: var(--text-muted); font-size: 12px;"></p>
-      <p data-i18n="settingsTitle">Settings</p>
+      <h1>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span data-i18n="extName">Anti-Phishing-Door</span>
+        <span class="version" id="ext-version"></span>
+      </h1>
+      <p class="subtitle" data-i18n="settingsTitle">Settings</p>
     </header>
 
     <section class="card">
@@ -338,23 +287,23 @@
     </section>
 
     <section class="card">
-      <h2 data-i18n="optBypassPeriod">Temporary Leave Period</h2>
-      <p class="hint" data-i18n="optBypassHint">When you say "Continue" a site opens without being asked again during this time.</p>
+      <h2 data-i18n="optBypassPeriod">Temporary Bypass Period</h2>
+      <p class="hint" data-i18n="optBypassHint">When you choose "Continue", the site opens without asking again during this period.</p>
       <div class="segmented" id="bypass-segmented">
         <button type="button" data-value="5">5 <span data-i18n="optMin">Min</span></button>
         <button type="button" data-value="10">10 <span data-i18n="optMin">Min</span></button>
         <button type="button" data-value="20">20 <span data-i18n="optMin">Min</span></button>
-        <button type="button" data-value="-1" data-i18n="optInfinite">infinite</button>
-        <button type="button" data-value="custom" data-i18n="optSpecial">Special</button>
+        <button type="button" data-value="-1" data-i18n="optInfinite">Until browser closes</button>
+        <button type="button" data-value="custom" data-i18n="optSpecial">Custom</button>
       </div>
       <div class="custom-duration" id="custom-duration-row">
         <input type="number" id="custom-duration-input" min="1">
-        <span data-i18n="optMinutes">dakika</span>
+        <span data-i18n="optMinutes">minutes</span>
       </div>
     </section>
 
     <section class="card">
-      <h2 data-i18n="optWhitelist">Special Whitelist</h2>
+      <h2 data-i18n="optWhitelist">Custom Whitelist</h2>
       <p class="hint" data-i18n="optWhitelistHint">The domains you add here always open directly.</p>
       <div class="add-row">
         <input type="text" id="domain-input" placeholder="example.com" dir="ltr">
