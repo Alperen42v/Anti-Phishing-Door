@@ -115,8 +115,8 @@ main { flex: 1; }
 .wrap {
   width: 100%;
   max-width: 52rem;
-  padding-left: clamp(1.25rem, 10vw, 9rem);
-  padding-right: 1.5rem;
+  padding-inline-start: clamp(1.25rem, 10vw, 9rem);
+  padding-inline-end: 1.5rem;
 }
 
 /* ---- Brand ---- */
@@ -175,7 +175,11 @@ h1 {
   line-height: 1.35;
   overflow-wrap: anywhere;
   color: var(--muted);
+  /* URLs always read left-to-right, even on a right-to-left page */
+  direction: ltr;
+  unicode-bidi: isolate;
 }
+[dir="rtl"] .address { text-align: right; }
 
 .address .host { color: var(--ink); font-weight: 700; }
 .address .insecure { color: var(--warn); }
@@ -308,6 +312,9 @@ h2 {
   text-underline-offset: 0.2em;
 }
 .high .btn.quiet:hover { color: var(--ink); }
+
+/* The back arrow points the other way on right-to-left pages */
+[dir="rtl"] .btn svg { transform: scaleX(-1); }
 
 .btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 

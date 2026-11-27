@@ -136,6 +136,7 @@ async function loadCustomDomains() {
     const li = document.createElement('li');
     const label = document.createElement('span');
     label.textContent = domain;
+    label.dir = 'ltr';
     li.appendChild(label);
 
     const delBtn = document.createElement('button');
@@ -265,7 +266,7 @@ importFileInput.addEventListener('change', () => {
         const merged = Array.from(new Set([...result.customWhitelist, ...imported]));
         browser.storage.local.set({ customWhitelist: merged }).then(() => {
           loadCustomDomains();
-          let msg = (browser.i18n.getMessage('optImportSuccess') || 'Imported') + ' (' + imported.length + ')';
+          let msg = (browser.i18n.getMessage('optImportSuccess') || 'Domains imported successfully') + ' (' + imported.length + ')';
           if (skipped > 0) msg += ' – ' + skipped + ' ' + t('optImportSkipped', 'skipped (invalid)');
           showIoStatus(msg, false);
         });

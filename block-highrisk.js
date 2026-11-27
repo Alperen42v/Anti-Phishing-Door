@@ -22,13 +22,13 @@ function buildCheckItem(passed, title, description) {
   return item;
 }
 
-document.getElementById("alertMsg").textContent = getMsg("alertMsgHighRisk", "Likely phishing attempt");
-document.getElementById("urlBox").textContent = getMsg("urlBox", "You are trying to visit");
-document.getElementById("backText").textContent = getMsg("btnBack", "Return to safe zone");
+document.getElementById("alertMsg").textContent = getMsg("alertMsgHighRisk", "Likely Phishing Attempt");
+document.getElementById("urlBox").textContent = getMsg("urlBox", "You are trying to visit:");
+document.getElementById("backText").textContent = getMsg("btnBack", "Return to Safety");
 document.getElementById("proceedText").textContent = getMsg("btnProceedSmall", "accept risk & proceed");
 
 initBlockPage(true, ({ targetUrl, flags }) => {
-  renderAddress(document.getElementById("target-url"), targetUrl, getMsg("unknownUrl", "Unknown address"));
+  renderAddress(document.getElementById("target-url"), targetUrl, getMsg("unknownUrl", "Unknown Address"));
 
   const checksBlock = document.getElementById("checks-block");
 

@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Anti-Phishing-Door | Settings</title>
+  <script src="locale-dir.js"></script>
   <style>
     :root {
       --bg: #eff1f5;
@@ -260,7 +261,7 @@
       font-family: inherit;
       font-size: 12px;
       font-weight: 700;
-      margin-left: 10px;
+      margin-inline-start: 10px;
       flex-shrink: 0;
       transition: opacity 0.12s ease;
     }
@@ -308,6 +309,14 @@
     .io-status.error {
       color: var(--danger);
     }
+
+    #add-status:empty {
+      display: none;
+    }
+
+    #add-status {
+      margin: -6px 0 12px;
+    }
   </style>
 </head>
 <body>
@@ -348,9 +357,10 @@
       <h2 data-i18n="optWhitelist">Special Whitelist</h2>
       <p class="hint" data-i18n="optWhitelistHint">The domains you add here always open directly.</p>
       <div class="add-row">
-        <input type="text" id="domain-input" placeholder="example.com">
+        <input type="text" id="domain-input" placeholder="example.com" dir="ltr">
         <button type="button" id="add-btn" data-i18n="optAdd">Add</button>
       </div>
+      <p class="io-status" id="add-status"></p>
       <ul id="custom-list"></ul>
     </section>
 
@@ -366,6 +376,7 @@
       <p class="io-status" id="io-status"></p>
     </section>
   </div>
+  <script src="domain-utils.js"></script>
   <script src="options.js"></script>
 </body>
 </html>

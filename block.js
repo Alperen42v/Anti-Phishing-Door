@@ -7,18 +7,18 @@ function renderRuleCheck(elementId, passed) {
   el.appendChild(buildCheckSvg(passed));
 }
 
-document.getElementById("alertMsg").textContent = getMsg("alertMsg", "Not in whitelist — proceed?");
-document.getElementById("urlBox").textContent = getMsg("urlBox", "You are trying to visit");
-document.getElementById("rulesTitle").textContent = getMsg("rulesTitle", "Security check (3 golden rules)");
-document.getElementById("rule1").textContent = getMsg("rule1", "Look for typosquatting or character tricks (e.g., g00gle.com)");
-document.getElementById("rule2").textContent = getMsg("rule2", "Is this the exact page you expected?");
-document.getElementById("rule3").textContent = getMsg("rule3", "Is there a valid SSL certificate (HTTPS)?");
+document.getElementById("alertMsg").textContent = getMsg("alertMsg", "Not in whitelist! Proceed?");
+document.getElementById("urlBox").textContent = getMsg("urlBox", "You are trying to visit:");
+document.getElementById("rulesTitle").textContent = getMsg("rulesTitle", "Security Check (3 Golden Rules):");
+document.getElementById("rule1").textContent = getMsg("rule1", "Does the address imitate another site? (typos, look-alike characters, e.g., g00gle.com)");
+document.getElementById("rule2").textContent = getMsg("rule2", "Is this the page you expected?");
+document.getElementById("rule3").textContent = getMsg("rule3", "Is there a valid SSL (HTTPS) certificate?");
 
-document.querySelector("#go-back span").textContent = getMsg("btnBack", "Return to safe zone");
-document.querySelector("#proceed span").textContent = getMsg("btnProceed", "Proceed anyway");
+document.querySelector("#go-back span").textContent = getMsg("btnBack", "Return to Safety");
+document.querySelector("#proceed span").textContent = getMsg("btnProceed", "Proceed Anyway (I Accept the Risk)");
 
 initBlockPage(false, ({ targetUrl, flags, isHttps }) => {
-  renderAddress(document.getElementById("target-url"), targetUrl, getMsg("unknownUrl", "Unknown address"));
+  renderAddress(document.getElementById("target-url"), targetUrl, getMsg("unknownUrl", "Unknown Address"));
   const patterns = describeReasons(flags.reasons);
   renderRuleCheck("rule1-check",
     !flags.punycode && !flags.mixedScript && !flags.similarToWhitelist && patterns.length === 0);
