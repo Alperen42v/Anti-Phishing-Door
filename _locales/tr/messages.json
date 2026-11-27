@@ -9,6 +9,7 @@
   "rule3": { "message": "Geçerli bir SSL (HTTPS) sertifikası var mı?" },
   "btnBack": { "message": "Güvenli Alana Dön" },
   "btnProceed": { "message": "Yine de Devam Et (Riski Kabul Ediyorum)" },
+  "btnTrust": { "message": "Devam et ve beyaz listeye ekle" },
   "unknownUrl": { "message": "Bilinmeyen Adres" },
   "settingsTitle": { "message": "Ayarlar" },
   "optAppearance": { "message": "Görünüm" },

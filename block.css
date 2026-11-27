@@ -260,6 +260,7 @@ h2 {
 /* ---- Actions ---- */
 .actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.75rem;
   align-items: center;
 }
@@ -277,6 +278,8 @@ h2 {
   border: 1.5px solid transparent;
   transition: background-color 0.12s ease;
 }
+
+.btn[hidden] { display: none; }
 
 .btn svg {
   width: 1rem;

@@ -137,6 +137,34 @@ function setupNavButtons(targetUrl) {
       console.error(e);
     }
   });
+
+  // Only exists on the normal warning page. Adds the site to the custom whitelist.
+  const trustBtn = document.getElementById("trust");
+  if (trustBtn) {
+    trustBtn.addEventListener("click", () => {
+      if (!targetUrl) return;
+      try {
+        const url = new URL(targetUrl);
+        if (url.protocol !== "http:" && url.protocol !== "https:") return;
+        const domain = url.hostname.toLowerCase().replace(/^www\./, "");
+        trustBtn.disabled = true;
+        browser.runtime.sendMessage({ action: "trust", domain: domain })
+          .then((result) => {
+            if (result && result.ok) {
+              window.location.href = url.href;
+            } else {
+              trustBtn.disabled = false;
+            }
+          })
+          .catch((error) => {
+            console.error(error);
+            trustBtn.disabled = false;
+          });
+      } catch (e) {
+        console.error(e);
+      }
+    });
+  }
 }
 
 // Entry point for both block pages.
@@ -186,5 +214,8 @@ async function initBlockPage(expectHighRisk, render) {
     isHttps = false;
   }
 
-  render({ targetUrl, flags, isHttps });
+  // Offered only when the background says this host is safe to whitelist.
+  const canTrust = !!(analysis && analysis.canTrust);
+
+  render({ targetUrl, flags, isHttps, canTrust });
 }

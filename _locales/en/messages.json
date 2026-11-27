@@ -9,6 +9,7 @@
   "rule3": { "message": "Is there a valid SSL (HTTPS) certificate?" },
   "btnBack": { "message": "Return to Safety" },
   "btnProceed": { "message": "Proceed Anyway (I Accept the Risk)" },
+  "btnTrust": { "message": "Proceed and add to whitelist" },
   "unknownUrl": { "message": "Unknown Address" },
   "settingsTitle": { "message": "Settings" },
   "optAppearance": { "message": "Appearance" },

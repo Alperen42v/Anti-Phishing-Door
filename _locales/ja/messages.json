@@ -9,6 +9,7 @@
   "rule3": { "message": "有効なSSL（HTTPS）証明書はありますか？" },
   "btnBack": { "message": "安全な場所に戻る" },
   "btnProceed": { "message": "とにかく続行する（リスクを承知の上）" },
+  "btnTrust": { "message": "続行してホワイトリストに追加" },
   "unknownUrl": { "message": "不明なアドレス" },
   "settingsTitle": { "message": "設定" },
   "optAppearance": { "message": "外観" },

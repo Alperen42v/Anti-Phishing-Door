@@ -9,6 +9,7 @@
   "rule3": { "message": "¿Existe un certificado SSL (HTTPS) válido?" },
   "btnBack": { "message": "Volver a la zona segura" },
   "btnProceed": { "message": "Proceder de todos modos (Acepto el riesgo)" },
+  "btnTrust": { "message": "Proceder y añadir a la lista blanca" },
   "unknownUrl": { "message": "Dirección desconocida" },
   "settingsTitle": { "message": "Configuración" },
   "optAppearance": { "message": "Apariencia" },

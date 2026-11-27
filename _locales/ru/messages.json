@@ -9,6 +9,7 @@
   "rule3": { "message": "Есть ли действительный сертификат SSL (HTTPS)?" },
   "btnBack": { "message": "Вернуться в безопасность" },
   "btnProceed": { "message": "Все равно продолжить (Я принимаю риск)" },
+  "btnTrust": { "message": "Продолжить и добавить в белый список" },
   "unknownUrl": { "message": "Неизвестный адрес" },
   "settingsTitle": { "message": "Настройки" },
   "optAppearance": { "message": "Внешний вид" },

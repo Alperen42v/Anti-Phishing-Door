@@ -1,4 +1,4 @@
-// Depends on domain-utils.js (normalizeDomain), idn.js (analyzeIdn, skeletonOf, toUnicodeHostname)
+// Depends on domain-utils.js (normalizeDomain, isBroadTrustDomain), idn.js (analyzeIdn, skeletonOf, toUnicodeHostname)
 // and risk.js (scoreHost, buildBrandIndex), all loaded before this file via manifest.json.
 
 let fileWhitelist = [];
@@ -321,6 +321,14 @@ function isWhitelisted(domain) {
   return false;
 }
 
+// Whether a host may be added to the custom whitelist from the warning page.
+// Never for likely phishing, and never for shared-hosting suffixes like github.io.
+function canTrustDomain(domain, highRisk) {
+  if (highRisk) return false;
+  const normalized = normalizeDomain(domain);
+  return !!normalized && !isBroadTrustDomain(normalized);
+}
+
 function analyzeUrl(urlString) {
   let url;
   try {
@@ -335,7 +343,9 @@ function analyzeUrl(urlString) {
   return {
     highRisk: analysis.highRisk,
     riskFlags: analysis.riskFlags,
-    isHttps: url.protocol === 'https:'
+    isHttps: url.protocol === 'https:',
+    // The warning page only offers "add to whitelist" when this is true.
+    canTrust: canTrustDomain(domain, analysis.highRisk)
   };
 }
 
@@ -352,6 +362,27 @@ browser.runtime.onMessage.addListener((message, sender) => {
       if (!domain) return;
       bypassedDomains.set(domain, Date.now() + getBypassDurationMs());
       return persistBypasses();
+    });
+  }
+
+  // "Proceed and add to whitelist": re-checked here, the page's button state is not trusted.
+  if (message.action === 'trust' && message.domain) {
+    return listsLoadedPromise.then(async () => {
+      const domain = normalizeDomain(String(message.domain));
+      if (!domain || !canTrustDomain(domain, analyzeDomain(domain).highRisk)) {
+        return { ok: false };
+      }
+      // Read storage fresh so a change made on the options page is not overwritten.
+      const stored = await browser.storage.local.get({ customWhitelist: [] });
+      const list = stored.customWhitelist || [];
+      if (!list.includes(domain)) {
+        list.push(domain);
+        await browser.storage.local.set({ customWhitelist: list });
+      }
+      // Apply now: the page navigates right after this reply, before onChanged fires.
+      customWhitelist = list;
+      updateWhitelistSet();
+      return { ok: true };
     });
   }
 

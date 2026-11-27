@@ -16,8 +16,10 @@ document.getElementById("rule3").textContent = getMsg("rule3", "Is there a valid
 
 document.querySelector("#go-back span").textContent = getMsg("btnBack", "Return to Safety");
 document.querySelector("#proceed span").textContent = getMsg("btnProceed", "Proceed Anyway (I Accept the Risk)");
+document.querySelector("#trust span").textContent = getMsg("btnTrust", "Proceed and add to whitelist");
 
-initBlockPage(false, ({ targetUrl, flags, isHttps }) => {
+initBlockPage(false, ({ targetUrl, flags, isHttps, canTrust }) => {
+  document.getElementById("trust").hidden = !canTrust;
   renderAddress(document.getElementById("target-url"), targetUrl, getMsg("unknownUrl", "Unknown Address"));
   const patterns = describeReasons(flags.reasons);
   renderRuleCheck("rule1-check",

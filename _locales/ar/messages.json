@@ -9,6 +9,7 @@
   "rule3": { "message": "هل توجد شهادة SSL (HTTPS) صالحة؟" },
   "btnBack": { "message": "العودة إلى الأمان" },
   "btnProceed": { "message": "المتابعة على أي حال (أنا أتحمل المخاطر)" },
+  "btnTrust": { "message": "المتابعة والإضافة إلى القائمة البيضاء" },
   "unknownUrl": { "message": "عنوان غير معروف" },
   "settingsTitle": { "message": "الإعدادات" },
   "optAppearance": { "message": "المظهر" },

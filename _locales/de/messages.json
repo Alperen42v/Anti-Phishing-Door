@@ -9,6 +9,7 @@
   "rule3": { "message": "Gibt es ein gültiges SSL-Zertifikat (HTTPS)?" },
   "btnBack": { "message": "Zurück zur Sicherheit" },
   "btnProceed": { "message": "Trotzdem fortfahren (Ich akzeptiere das Risiko)" },
+  "btnTrust": { "message": "Fortfahren und zur Whitelist hinzufügen" },
   "unknownUrl": { "message": "Unbekannte Adresse" },
   "settingsTitle": { "message": "Einstellungen" },
   "optAppearance": { "message": "Erscheinungsbild" },

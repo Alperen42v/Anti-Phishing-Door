@@ -9,6 +9,7 @@
   "rule3": { "message": "是否存在有效的 SSL (HTTPS) 证书？" },
   "btnBack": { "message": "返回安全区域" },
   "btnProceed": { "message": "仍然继续（我接受风险）" },
+  "btnTrust": { "message": "继续并加入白名单" },
   "unknownUrl": { "message": "未知地址" },
   "settingsTitle": { "message": "设置" },
   "optAppearance": { "message": "外观" },
