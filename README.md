@@ -1,39 +1,147 @@
-# Anti-Phishing-Door
+<div align="center">
 
-🛡️ **A fast, whitelist-based anti-phishing shield for Firefox.**
+# 🛡️ Anti-Phishing Door
 
-Instead of relying on blacklists of known malicious sites, this extension works on a strict **whitelist (zero-trust)** model. If a domain isn't explicitly trusted by you or by the bundled list, the door stays shut until you verify it.
+**Phishing protection for Firefox that only lets you in through sites you trust.**
+
+Instead of chasing known bad websites, the door stays shut for anything new until *you* decide to open it.
+
+<br>
+
+![Firefox 115+](https://img.shields.io/badge/Firefox-115%2B-FF7139?logo=firefox-browser&logoColor=white)
+![Approach](https://img.shields.io/badge/Approach-Zero--trust%20whitelist-2563eb)
+![Privacy](https://img.shields.io/badge/Privacy-No%20tracking-16a34a)
+![Telemetry](https://img.shields.io/badge/Telemetry-None-16a34a)
+
+</div>
+
+<br>
+
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <h3>🔒<br>Safe by default</h3>
+      Unknown websites are stopped before they load, so you can think before typing a password.
+    </td>
+    <td align="center" width="33%">
+      <h3>🎭<br>Spots fake sites</h3>
+      Look-alikes such as <code>paypa1.com</code> or tricky foreign-letter domains are flagged as high risk.
+    </td>
+    <td align="center" width="33%">
+      <h3>🎛️<br>You're in control</h3>
+      Add your own trusted sites, or choose "Proceed anyway" when you know a site is fine.
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="33%">
+      <h3>⚡<br>Fast</h3>
+      Checking a site is instant, so you won't notice any slowdown while browsing.
+    </td>
+    <td align="center" width="33%">
+      <h3>🌐<br>Subdomains included</h3>
+      Trust <code>example.com</code> once and <code>mail.example.com</code> is covered too.
+    </td>
+    <td align="center" width="33%">
+      <h3>🕵️<br>Private by design</h3>
+      No tracking, no analytics, no data sent anywhere. Everything stays in your browser.
+    </td>
+  </tr>
+</table>
 
 ---
 
-## ⚡ Features
+## 🚪 How it works
 
-- **Fast whitelist lookup:** Exact and parent-domain matching uses hash sets (`Set`), so the cost of a normal page load does not depend on the size of the list.
-- **Parent-domain matching:** `sub.example.com` is allowed when `example.com` is whitelisted (checked from the right, label by label).
-- **Lookalike detection for blocked domains** (only runs for domains that are *not* whitelisted):
-  - Punycode / IDN domains are **decoded** and analysed per label.
-  - Mixed scripts inside one label (e.g. Latin + Cyrillic) and whole-script lookalikes (e.g. an all-Cyrillic "аррӏе") are flagged as high risk.
-  - Typosquatting: the last 2–3 labels of the host are compared against the whitelist (edit distance with swapped letters counted as one edit, `0→o` / `1→l` and accent folding). The allowed distance grows with the name length, so short domains don't trigger false alarms.
-  - A legitimate IDN such as `çiçek.com` is only shown as a hint (normal warning page), not as "high risk".
-- **Temporary bypass:** "Proceed anyway" allows a domain for a configurable time. Bypasses are kept in `storage.session`, so they survive the background page being suspended and are cleared when the browser closes ("infinite" = until the browser is closed).
-- **Whitelist hygiene:** Entries are normalized when added, imported or loaded (`https://www.Example.com/path` → `example.com`). Adding a very broad entry (a TLD, `github.io`, `blogspot.com`, `com.tr`, …) asks for confirmation, because it trusts every subdomain beneath it.
-- **Warning pages recompute everything:** The block pages never trust risk flags from the URL; the background script analyses the target again. Pages refuse to render inside frames (clickjacking guard).
-- **Privacy:** No telemetry, no external requests, no analytics. Everything stays in local browser storage.
+1. **You visit a website.** The extension checks whether it's on your trusted list.
+2. **Trusted site?** You go straight through. Subdomains of a trusted site are trusted too (if `example.com` is trusted, so is `mail.example.com`).
+3. **Unknown site?** You see a warning page instead.
+4. **Looks like a trusted site but isn't?** You see a stronger **high-risk** warning explaining which site it may be imitating.
+5. **Still want to continue?** Click **Proceed anyway** and the site is allowed for a limited time.
 
-## ⚠️ Limitations
+---
 
-- It is a safety net, not a guarantee. Similarity detection only knows what is on your whitelist.
-- Matching of trusted domains is by suffix, so whitelisting a shared-hosting root (e.g. `github.io`) trusts *all* sites under it. Whitelist the specific subdomain instead.
-- Similarity search is a linear scan (with a cheap pre-filter) over the whitelist, but only for non-whitelisted navigations.
-- Requires Firefox 115+ (`storage.session`).
+## 📦 Installation
 
-## 🗂️ Files
+**Requirements:** Firefox 115 or newer.
+
+**From Firefox Add-ons:** *(add your store link here)*
+
+**From source (for testing):**
+
+1. Download or clone this repository.
+2. Open `about:debugging` in Firefox.
+3. Click **This Firefox** → **Load Temporary Add-on…**
+4. Select the `manifest.json` file from the project folder.
+
+---
+
+## 🚀 Getting started
+
+1. Open the extension's **Settings** page.
+2. Add the websites you use every day (your bank, email, work tools, social media).
+3. Browse as usual. You'll only be interrupted when something new or suspicious comes up.
+
+**Tip:** You can paste a full address like `https://www.example.com/login`. The extension cleans it up to `example.com` automatically.
+
+---
+
+## ⚙️ Settings
+
+| Setting | What it does |
+|---------|--------------|
+| **Trusted sites** | Add, remove or import the websites you trust. |
+| **Bypass time** | Choose how long "Proceed anyway" lasts: a set time, or until you close Firefox. |
+
+Temporary permissions are removed automatically when you close the browser.
+
+---
+
+## ❓ FAQ
+
+**Will it block sites I use all the time?**
+Only until you add them to your trusted list. After that, you won't see a warning again.
+
+**Is it safe to trust a site like `github.io` or `blogspot.com`?**
+Be careful here. These addresses host thousands of unrelated sites, and trusting them trusts *all* of them. Add the specific address instead (for example `yourname.github.io`). The extension asks you to confirm before adding broad entries like these.
+
+**Can a scam page trick the warning screen?**
+No. The warning pages re-check everything themselves and refuse to load inside other web pages, so they can't be faked or hidden.
+
+**Does it collect any data?**
+No. There is no telemetry, no analytics and no external requests.
+
+---
+
+## ⚠️ Good to know
+
+- Anti-Phishing Door is an **extra layer of safety, not a guarantee**. Stay alert, and never enter your password on a page you aren't sure about.
+- Look-alike detection compares unknown sites to **your own trusted list**. The more of your everyday sites you add, the better it works.
+
+---
+
+## 🛠️ For developers
+
+<details>
+<summary>Project structure</summary>
 
 | File | Purpose |
 |------|---------|
-| `background.js` | Request blocking, whitelist, bypass, risk analysis |
-| `idn.js` | Punycode decoding, script detection, homograph skeletons |
-| `domain-utils.js` | Domain normalization, broad-domain list (shared with the options page) |
-| `block.html/js`, `block-highrisk.html/js` | Warning pages |
+| `background.js` | Request blocking, trusted list, bypass handling, risk checks |
+| `idn.js` | International domain name (Punycode) and look-alike character detection |
+| `domain-utils.js` | Domain cleanup and broad-domain list, shared with the settings page |
+| `block.html` / `block.js` | Standard warning page |
+| `block-highrisk.html` / `block-highrisk.js` | High-risk warning page |
 | `block-common.js` | Code shared by both warning pages |
-| `options.html/js` | Settings page |
+| `options.html` / `options.js` | Settings page |
+
+</details>
+
+---
+
+## 🤝 Contributing
+
+Bug reports, ideas and pull requests are welcome. Feel free to open an issue.
+
+## 📄 License
+
+*(add your license here)*
