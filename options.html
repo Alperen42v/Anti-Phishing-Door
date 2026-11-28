@@ -234,6 +234,18 @@
     }
     .delete-btn:hover { background: var(--hover); border-color: var(--danger); }
 
+    /* ---- Active bypasses ---- */
+    .item-main { display: flex; flex-direction: column; min-width: 0; }
+
+    .item-meta {
+      font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans", "DejaVu Sans", sans-serif;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .revoke-btn { color: var(--text); }
+    .revoke-btn:hover { border-color: var(--muted); }
+
     /* ---- Import / export ---- */
     .io-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 
@@ -300,6 +312,12 @@
         <input type="number" id="custom-duration-input" min="1">
         <span data-i18n="optMinutes">minutes</span>
       </div>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="optActiveBypass">Temporarily Allowed Sites</h2>
+      <p class="hint" data-i18n="optActiveBypassHint">Sites you chose to continue to. Revoke one to be asked again.</p>
+      <ul id="bypass-list"></ul>
     </section>
 
     <section class="card">

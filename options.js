@@ -16,6 +16,7 @@ const importBtn = document.getElementById('import-btn');
 const importFileInput = document.getElementById('import-file-input');
 const ioStatus = document.getElementById('io-status');
 const addStatus = document.getElementById('add-status');
+const bypassList = document.getElementById('bypass-list');
 
 const t = (key, fallback) => browser.i18n.getMessage(key) || fallback;
 
@@ -192,6 +193,83 @@ domainInput.addEventListener('keydown', (e) => {
   }
 });
 
+// ---------- Temporarily allowed sites ----------
+
+function formatUnit(value, unit) {
+  try {
+    return new Intl.NumberFormat(browser.i18n.getUILanguage(), {
+      style: 'unit', unit, unitDisplay: 'short'
+    }).format(value);
+  } catch (e) {
+    return value + ' ' + (unit === 'hour' ? 'h' : 'min');
+  }
+}
+
+// expiresAt: timestamp in ms, or null for "until the browser closes"
+function formatTimeLeft(expiresAt) {
+  if (expiresAt === null) return t('optInfinite', 'Until browser closes');
+  const minutes = Math.max(1, Math.ceil((expiresAt - Date.now()) / 60000));
+  const hours = Math.floor(minutes / 60);
+  const rest = minutes % 60;
+  const parts = [];
+  if (hours) parts.push(formatUnit(hours, 'hour'));
+  if (rest || !hours) parts.push(formatUnit(rest, 'minute'));
+  return t('optTimeLeft', '{time} left').replace('{time}', parts.join(' '));
+}
+
+async function loadActiveBypasses() {
+  let items = [];
+  try {
+    items = (await browser.runtime.sendMessage({ action: 'listBypasses' })) || [];
+  } catch (error) {
+    console.error(error);
+  }
+
+  bypassList.replaceChildren();
+
+  if (items.length === 0) {
+    const empty = document.createElement('li');
+    empty.className = 'empty-hint';
+    empty.style.border = 'none';
+    empty.textContent = t('optNoBypasses', 'No sites are temporarily allowed right now.');
+    bypassList.appendChild(empty);
+    return;
+  }
+
+  items.forEach((item) => {
+    const li = document.createElement('li');
+
+    const main = document.createElement('div');
+    main.className = 'item-main';
+    const name = document.createElement('span');
+    name.textContent = item.domain;
+    name.dir = 'ltr';
+    const meta = document.createElement('span');
+    meta.className = 'item-meta';
+    meta.textContent = formatTimeLeft(item.expiresAt);
+    main.appendChild(name);
+    main.appendChild(meta);
+    li.appendChild(main);
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'delete-btn revoke-btn';
+    btn.textContent = t('optRevoke', 'Revoke');
+    btn.addEventListener('click', async () => {
+      btn.disabled = true;
+      try {
+        await browser.runtime.sendMessage({ action: 'revokeBypass', domain: item.domain });
+      } catch (error) {
+        console.error(error);
+      }
+      loadActiveBypasses();
+    });
+    li.appendChild(btn);
+
+    bypassList.appendChild(li);
+  });
+}
+
 const statusTimers = new Map();
 
 function showStatus(el, message, isError) {
@@ -289,6 +367,10 @@ document.addEventListener('DOMContentLoaded', () => {
   localizePage();
   loadSettings();
   loadCustomDomains();
+  loadActiveBypasses();
+  // Keep the remaining times fresh and drop expired entries while the page is open.
+  setInterval(() => { if (!document.hidden) loadActiveBypasses(); }, 30000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) loadActiveBypasses(); });
   const manifest = browser.runtime.getManifest();
   const versionEl = document.getElementById('ext-version');
   if (versionEl) versionEl.textContent = 'v' + manifest.version;

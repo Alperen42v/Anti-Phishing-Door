@@ -183,11 +183,17 @@ h1 {
 
 .address .host { color: var(--ink); font-weight: 700; }
 .address .insecure { color: var(--warn); }
-.address .userinfo {
+.address .userinfo,
+.address .alien {
   color: var(--warn);
   text-decoration: underline wavy;
   text-underline-offset: 0.25em;
 }
+
+/* Decoded form of a punycode host */
+.decoded { margin-top: 1.5rem; }
+.decoded-host { color: var(--ink); font-weight: 600; margin-bottom: 0.7rem; }
+.decoded-note { margin: 0; font-size: 0.85rem; }
 
 /* ---- Checks ---- */
 .details { padding-top: 2rem; padding-bottom: 3rem; }

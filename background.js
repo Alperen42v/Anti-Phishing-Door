@@ -329,6 +329,14 @@ function canTrustDomain(domain, highRisk) {
   return !!normalized && !isBroadTrustDomain(normalized);
 }
 
+// Decoded (Unicode) form of a punycode host, so the warning page can show what the
+// name looks like to a human. null when there is nothing to decode.
+function toDisplayHost(hostname) {
+  const host = hostname.toLowerCase();
+  const decoded = toUnicodeHostname(host);
+  return decoded !== host ? decoded : null;
+}
+
 function analyzeUrl(urlString) {
   let url;
   try {
@@ -345,7 +353,8 @@ function analyzeUrl(urlString) {
     riskFlags: analysis.riskFlags,
     isHttps: url.protocol === 'https:',
     // The warning page only offers "add to whitelist" when this is true.
-    canTrust: canTrustDomain(domain, analysis.highRisk)
+    canTrust: canTrustDomain(domain, analysis.highRisk),
+    displayHost: toDisplayHost(url.hostname)
   };
 }
 
@@ -383,6 +392,30 @@ browser.runtime.onMessage.addListener((message, sender) => {
       customWhitelist = list;
       updateWhitelistSet();
       return { ok: true };
+    });
+  }
+
+  // Options page: sites that are currently allowed without a warning.
+  if (message.action === 'listBypasses') {
+    return listsLoadedPromise.then(() => {
+      const now = Date.now();
+      const items = [];
+      for (const [domain, expiry] of bypassedDomains) {
+        if (expiry === Infinity || expiry > now) {
+          // null = until the browser closes (Infinity does not survive messaging safely)
+          items.push({ domain, expiresAt: expiry === Infinity ? null : expiry });
+        }
+      }
+      items.sort((a, b) => a.domain.localeCompare(b.domain));
+      return items;
+    });
+  }
+
+  if (message.action === 'revokeBypass' && message.domain) {
+    return listsLoadedPromise.then(() => {
+      const domain = normalizeDomain(String(message.domain));
+      if (!domain || !bypassedDomains.delete(domain)) return { ok: false };
+      return persistBypasses().then(() => ({ ok: true }));
     });
   }
 

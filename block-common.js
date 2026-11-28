@@ -97,6 +97,40 @@ function renderAddress(el, targetUrl, fallbackText) {
   part("", (url.port ? ":" + url.port : "") + url.pathname + url.search + url.hash);
 }
 
+// Shows what a punycode host looks like once decoded ("xn--pple-43d.com" -> "аpple.com").
+// Every non-ASCII letter is marked, so a Cyrillic "а" hiding among Latin letters stands out.
+function renderDecodedHost(displayHost) {
+  const box = document.getElementById("decoded");
+  const el = document.getElementById("decoded-host");
+  if (!box || !el || !displayHost) return;
+
+  document.getElementById("decoded-label").textContent = getMsg("decodedLabel", "Looks like:");
+  document.getElementById("decoded-note").textContent =
+    getMsg("decodedNote", "Highlighted letters are not plain a–z characters.");
+
+  el.replaceChildren();
+  let run = "";
+  let runIsAlien = false;
+  const flush = () => {
+    if (!run) return;
+    const span = document.createElement("span");
+    if (runIsAlien) span.className = "alien";
+    span.textContent = run;
+    el.appendChild(span);
+    run = "";
+  };
+  for (const ch of displayHost) {
+    const alien = ch.codePointAt(0) > 0x7f;
+    if (alien !== runIsAlien) {
+      flush();
+      runIsAlien = alien;
+    }
+    run += ch;
+  }
+  flush();
+  box.hidden = false;
+}
+
 function isFramed() {
   try {
     return window.top !== window.self;
@@ -217,5 +251,6 @@ async function initBlockPage(expectHighRisk, render) {
   // Offered only when the background says this host is safe to whitelist.
   const canTrust = !!(analysis && analysis.canTrust);
 
+  renderDecodedHost(analysis && analysis.displayHost);
   render({ targetUrl, flags, isHttps, canTrust });
 }
