@@ -1,5 +1,5 @@
 // Depends on domain-utils.js (normalizeDomain, isBroadTrustDomain), idn.js (analyzeIdn, skeletonOf, toUnicodeHostname)
-// and risk.js (scoreHost, buildBrandIndex), all loaded before this file via manifest.json.
+// and risk.js (scoreHost, scoreUserinfo, classifyIpHost, isShortener, buildBrandIndex), all loaded before this file via manifest.json.
 
 let fileWhitelist = [];
 let customWhitelist = [];
@@ -274,16 +274,22 @@ function findClosestWhitelistMatch(skeletonHost) {
   return best;
 }
 
-function isIpAddress(hostname) {
-  return /^\d{1,3}(\.\d{1,3}){3}$/.test(hostname) || hostname.startsWith('[') || hostname.includes(':');
-}
-
 function analyzeDomain(hostname) {
-  const noRisk = {
-    highRisk: false,
-    riskFlags: { punycode: false, mixedScript: false, similarToWhitelist: false, similarDomain: null, reasons: [], score: 0 }
-  };
-  if (isIpAddress(hostname)) return noRisk;
+  const ipKind = classifyIpHost(hostname);
+  if (ipKind !== null) {
+    // Private/local addresses (routers, dev servers) are left alone. A public IP used
+    // instead of a name gets a note on the warning page.
+    const score = ipKind === 'public' ? RISK_IP_PUBLIC : 0;
+    return {
+      highRisk: score >= RISK_HIGH,
+      riskFlags: {
+        punycode: false, mixedScript: false, similarToWhitelist: false, similarDomain: null,
+        shortener: false,
+        reasons: score > 0 ? [{ code: 'ip-address', domain: null }] : [],
+        score
+      }
+    };
+  }
 
   const idn = analyzeIdn(hostname);
   // The host is already known NOT to be whitelisted, so any hit here
@@ -301,7 +307,8 @@ function analyzeDomain(hostname) {
     similarToWhitelist,
     similarDomain: similarToWhitelist ? closest.domain : null,
     reasons: risk.score >= RISK_NOTICE ? risk.reasons : [],
-    score: risk.score
+    score: risk.score,
+    shortener: isShortener(hostname)
   };
 
   // Plain punycode (e.g. a legitimate Turkish "çiçek.com") is only a hint, not high risk by itself.
@@ -325,6 +332,8 @@ function isWhitelisted(domain) {
 // Never for likely phishing, and never for shared-hosting suffixes like github.io.
 function canTrustDomain(domain, highRisk) {
   if (highRisk) return false;
+  // IP addresses get reassigned; trusting one for good would trust its next owner too.
+  if (classifyIpHost(domain) === 'public') return false;
   const normalized = normalizeDomain(domain);
   return !!normalized && !isBroadTrustDomain(normalized);
 }
@@ -348,12 +357,23 @@ function analyzeUrl(urlString) {
 
   const domain = url.hostname.toLowerCase().replace(/^www\./, '');
   const analysis = analyzeDomain(domain);
+  const riskFlags = { ...analysis.riskFlags };
+  let highRisk = analysis.highRisk;
+
+  // "user@host" part of the address: only the full URL has it, the hostname does not.
+  const userinfo = scoreUserinfo(url.username, url.password, brandIndex);
+  if (userinfo.score > 0) {
+    riskFlags.score = Math.min(100, riskFlags.score + userinfo.score);
+    riskFlags.reasons = [...userinfo.reasons, ...riskFlags.reasons];
+    highRisk = highRisk || riskFlags.score >= RISK_HIGH;
+  }
+
   return {
-    highRisk: analysis.highRisk,
-    riskFlags: analysis.riskFlags,
+    highRisk,
+    riskFlags,
     isHttps: url.protocol === 'https:',
     // The warning page only offers "add to whitelist" when this is true.
-    canTrust: canTrustDomain(domain, analysis.highRisk),
+    canTrust: canTrustDomain(domain, highRisk),
     displayHost: toDisplayHost(url.hostname)
   };
 }
@@ -455,8 +475,9 @@ browser.webRequest.onBeforeRequest.addListener(
 
     if (isWhitelisted(domain)) return;
 
-    const analysis = analyzeDomain(domain);
-    const page = analysis.highRisk ? 'block-highrisk.html' : 'block.html';
+    // Full-URL analysis (includes the user@ trick), so the right page opens at once.
+    const analysis = analyzeUrl(details.url);
+    const page = analysis && analysis.highRisk ? 'block-highrisk.html' : 'block.html';
     const params = new URLSearchParams({ target: details.url });
     return { redirectUrl: browser.runtime.getURL(`${page}?${params.toString()}`) };
   },

@@ -8,6 +8,11 @@
 const RISK_HIGH = 60;
 const RISK_NOTICE = 35;
 
+// Fixed scores for signals that come from the URL itself rather than the hostname pattern.
+const RISK_IP_PUBLIC = 45;      // raw public IP instead of a name: a note, not the red page
+const RISK_USERINFO_FAKE = 70;  // "google.com@evil.net": red page
+const RISK_USERINFO = 35;       // any other "user@host": a note
+
 // ---------- Host parsing ----------
 
 // Second-level labels used under country TLDs (com.tr, co.uk, gen.tr, ...).
@@ -220,4 +225,82 @@ function scoreHost(skeletonHost, index) {
   if (score > 0 && kind === 'abused' && !reasons.some(r => r.code === 'tld-swap')) score += 25;
 
   return { score: Math.min(score, 100), reasons };
+}
+
+// ---------- IP addresses ----------
+
+function isPrivateIpv4(a, b) {
+  return a === 0 || a === 10 || a === 127 ||
+    (a === 169 && b === 254) ||             // link-local
+    (a === 172 && b >= 16 && b <= 31) ||
+    (a === 192 && b === 168) ||
+    (a === 100 && b >= 64 && b <= 127);     // carrier-grade NAT (Tailscale and similar)
+}
+
+function classifyIpv6(addr) {
+  if (addr === '::1' || addr === '::') return 'private';
+  if (/^f[cd][0-9a-f]{2}:/.test(addr)) return 'private';     // fc00::/7 unique local
+  if (/^fe[89ab][0-9a-f]:/.test(addr)) return 'private';     // fe80::/10 link-local
+  const mapped = addr.match(/^::ffff:([0-9a-f]{1,4}):([0-9a-f]{1,4})$/);
+  if (mapped) {
+    const hi = parseInt(mapped[1], 16);
+    return isPrivateIpv4(hi >> 8, hi & 255) ? 'private' : 'public';
+  }
+  return 'public';
+}
+
+// null = not an IP address, 'private' = loopback / LAN / link-local, 'public' = anything else.
+// new URL() already rewrites "http://3232235777/" and "http://0x7f.1/" to dotted form,
+// so only the canonical spellings need handling here.
+function classifyIpHost(hostname) {
+  const v4 = hostname.match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/);
+  if (v4) return isPrivateIpv4(Number(v4[1]), Number(v4[2])) ? 'private' : 'public';
+  if (hostname.includes(':')) return classifyIpv6(hostname.replace(/^\[|\]$/g, '').toLowerCase());
+  return null;
+}
+
+// ---------- user@host trick ----------
+
+// "https://google.com@evil.net/": the browser goes to evil.net, google.com is only a login name.
+// username/password come from new URL(...). index is the brand index (may be null).
+function scoreUserinfo(username, password, index) {
+  const none = { score: 0, reasons: [] };
+  if (!username && !password) return none;
+
+  let name = username || '';
+  try {
+    name = decodeURIComponent(name);
+  } catch (e) {
+    // keep the raw text
+  }
+  name = name.trim();
+
+  const folded = skeletonOf(name.toLowerCase());
+  const looksLikeSite = /[a-z0-9-]\.[a-z]{2,}/.test(folded) || folded.includes('://');
+  const isBrand = !!index && index.names.has(folded);
+  if (looksLikeSite || isBrand) {
+    return { score: RISK_USERINFO_FAKE, reasons: [{ code: 'userinfo-fake', domain: name.slice(0, 60) }] };
+  }
+  return { score: RISK_USERINFO, reasons: [{ code: 'userinfo', domain: null }] };
+}
+
+// ---------- Link shorteners ----------
+
+// The real destination is unknown until the link is opened. This is a hint on the warning
+// page only: it does not change the score.
+const SHORTENER_DOMAINS = new Set([
+  'bit.ly', 'bitly.com', 't.co', 'tinyurl.com', 'goo.gl', 'ow.ly', 'is.gd', 'v.gd',
+  'buff.ly', 'rebrand.ly', 'cutt.ly', 'shorturl.at', 'tiny.cc', 't.ly', 'rb.gy',
+  'lnkd.in', 'amzn.to', 'fb.me', 'bit.do', 's.id', 'clck.ru', 'vk.cc', 'wp.me',
+  'dlvr.it', 'trib.al', 'adf.ly', 'shorte.st', 'bc.vc', 'ouo.io', 'qr.ae', 'soo.gd'
+]);
+
+function isShortener(hostname) {
+  const parts = hostname.split('.');
+  let check = '';
+  for (let i = parts.length - 1; i >= 0; i--) {
+    check = check === '' ? parts[i] : parts[i] + '.' + check;
+    if (SHORTENER_DOMAINS.has(check)) return true;
+  }
+  return false;
 }

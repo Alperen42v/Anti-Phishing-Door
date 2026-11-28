@@ -30,4 +30,12 @@ initBlockPage(false, ({ targetUrl, flags, isHttps, canTrust }) => {
     note.hidden = false;
   }
   renderRuleCheck("rule3-check", isHttps);
+
+  // A link shortener hides where it leads, which is exactly what rule 2 asks the reader about.
+  if (flags.shortener) {
+    const note = document.getElementById("rule2-note");
+    note.textContent = getMsg("noteShortener",
+      "This is a link-shortening service, so the real destination is hidden until you continue.");
+    note.hidden = false;
+  }
 });

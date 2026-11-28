@@ -29,7 +29,10 @@ const REASON_TEXT = {
   "brand-word": ["patternBrandWord", "Uses the name of {domain} with extra words added"],
   "brand-subdomain": ["patternBrandSubdomain", "Puts {domain} in front of a different website"],
   "random-name": ["patternRandomName", "The name looks randomly generated"],
-  "keyword-stuffing": ["patternKeywords", "Several security words stacked in the name"]
+  "keyword-stuffing": ["patternKeywords", "Several security words stacked in the name"],
+  "ip-address": ["patternIpAddress", "Uses a raw IP number instead of a website name"],
+  "userinfo-fake": ["patternUserinfoFake", "Shows {domain} before an @ sign to disguise the real address"],
+  "userinfo": ["patternUserinfo", "Has a username before an @ sign in the address"]
 };
 
 function describeReasons(reasons) {
@@ -238,6 +241,7 @@ async function initBlockPage(expectHighRisk, render) {
     mixedScript: true,
     similarToWhitelist: true,
     similarDomain: null,
+    shortener: false,
     reasons: []
   };
 
