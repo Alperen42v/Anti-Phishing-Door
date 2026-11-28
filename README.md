@@ -64,7 +64,7 @@ Instead of chasing known bad websites, the door stays shut for anything new unti
 
 **Requirements:** Firefox 115 or newer.
 
-**From Firefox Add-ons:** *(add your store link here)*
+**From Firefox Add-ons:** *(https://addons.mozilla.org/tr/firefox/addon/anti-phishing-door)*
 
 **From source (for testing):**
 
@@ -144,4 +144,4 @@ Bug reports, ideas and pull requests are welcome. Feel free to open an issue.
 
 ## 📄 License
 
-*(add your license here)*
+*GPL-v3.0*
